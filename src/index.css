@@ -1,0 +1,68 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-noir: #0b0914;
+  --color-creme: #f2ebd9;
+  --color-bordeaux: #4a0404;
+
+  --font-gothic: 'Cinzel', cursive;
+  --font-body: 'Montserrat', sans-serif;
+
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-fadeIn: fadeIn 0.25s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+  opacity: 0;
+  animation: fadeInUp 0.9s ease forwards;
+}
+
+.fade-in-up.delay-1 { animation-delay: 0.15s; }
+.fade-in-up.delay-2 { animation-delay: 0.35s; }
+.fade-in-up.delay-3 { animation-delay: 0.55s; }
+.fade-in-up.delay-4 { animation-delay: 0.75s; }
+
+/* Scroll-triggered fade — applied by IntersectionObserver */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body {
+  background-color: #0b0914;
+  color: #f2ebd9;
+  font-family: 'Montserrat', sans-serif;
+}
+
+button,
+a,
+[role='button'],
+select,
+label[for],
+input[type='submit'],
+input[type='button'],
+input[type='checkbox'],
+input[type='radio'] {
+  cursor: pointer;
+}

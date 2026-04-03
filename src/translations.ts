@@ -1,0 +1,193 @@
+export type Lang = 'en' | 'fr';
+
+const translations = {
+  en: {
+    nav: {
+      home: 'Home',
+      about: 'About',
+      portfolio: 'Portfolio',
+      contact: 'Contact',
+      shop: 'Shop Originals',
+      switchLanguage: 'Switch language',
+      closeMenu: 'Close menu',
+      openMenu: 'Open menu',
+      cartLabel: 'Shop / Cart',
+    },
+    home: {
+      subtitle: 'French oil painter',
+      about: 'About',
+      portfolio: 'Portfolio',
+      viewPortfolio: 'View Portfolio',
+      discoverTitle: 'The Artist',
+      discoverText:
+        'Manon Godek paints in oils, drawing from the Baroque tradition of chiaroscuro to explore love, grief, and impermanence. Each canvas is an intimate world — shadow, light, and silence.',
+      discoverCta: 'Discover her world',
+      scroll: 'Scroll',
+    },
+    about: {
+      title: ['Get to know', 'the artist'] as [string, string],
+      intro:
+        'Manon Godek (also known as Panon) is an oil painter born in 2003 and based in Toulouse, France.',
+      p1: 'Drawing and painting since childhood, she blends traditional and digital techniques to create scenes and express her feelings on canvas.',
+      p2: 'Driven by a desire to evoke heartfelt emotions, her work explores the omnipresence of impermanence — capturing its beauty and awe in equal measure.',
+      p3before:
+        'Inspired by chiaroscuro and Baroque art, Manon seeks to invite viewers into an emotional exploration of ',
+      loveAndGrief: 'Love and Grief',
+      p3after: ', particularly in their most painful and poignant forms.',
+      p4: 'Through her art, she aims to create space for reflection on mourning — an inevitable part of life that is still too rarely addressed.',
+      cta: 'Portfolio',
+      portrait: 'Portrait',
+    },
+    contact: {
+      title: 'Contact me',
+      subtitle: 'A request? Inquiries? Contact me here.',
+      firstName: 'First Name',
+      firstNamePlaceholder: 'Manon',
+      lastName: 'Last Name',
+      lastNamePlaceholder: 'Godek',
+      email: 'Email',
+      emailPlaceholder: 'you@example.com',
+      request: 'Your Request',
+      requestPlaceholder: 'Tell me about your project, commission, or question\u2026',
+      send: 'Send',
+      sentTitle: 'Your message has been sent.',
+      sentSub: 'I\u2019ll get back to you as soon as possible.',
+    },
+    shop: {
+      title: 'Shop Originals',
+      subtitle:
+        'Each painting is unique \u2014 oil on canvas or panel, signed and shipped worldwide.',
+      addToCart: 'Add to Cart',
+      added: 'Added \u2736',
+      soldOut: 'Sold Out',
+      close: 'Close',
+      previous: 'Previous',
+      next: 'Next',
+      addedToCart: 'added to cart',
+    },
+    portfolio: {
+      close: 'Close',
+      previous: 'Previous',
+      next: 'Next',
+    },
+    cart: {
+      title: 'Cart',
+      open: 'Open cart',
+      close: 'Close cart',
+      remove: 'Remove',
+      total: 'Total',
+    },
+    notFound: {
+      title: 'Page not found',
+      subtitle: 'The page you are looking for does not exist.',
+      back: 'Back to Home',
+    },
+    footer: {
+      navigateLabel: 'Navigate',
+      links: [
+        { label: 'About Me', to: '/about' },
+        { label: 'Shop', to: '/shop' },
+        { label: 'Commission Form', to: '/contact' },
+        { label: 'FAQ', to: '/faq' },
+      ],
+      contactLabel: 'Contact',
+      copyright: '\u00A9 2025 Manon Godek Art \u2014 All rights reserved',
+    },
+  },
+
+  fr: {
+    nav: {
+      home: 'Accueil',
+      about: '\u00C0 propos',
+      portfolio: 'Portfolio',
+      contact: 'Contact',
+      shop: 'Boutique',
+      switchLanguage: 'Changer de langue',
+      closeMenu: 'Fermer le menu',
+      openMenu: 'Ouvrir le menu',
+      cartLabel: 'Boutique / Panier',
+    },
+    home: {
+      subtitle: 'Peintre fran\u00E7aise',
+      about: '\u00C0 propos',
+      portfolio: 'Portfolio',
+      viewPortfolio: 'Voir le portfolio',
+      discoverTitle: 'L\u2019Artiste',
+      discoverText:
+        'Manon Godek peint \u00E0 l\u2019huile, s\u2019inspirant de la tradition baroque du clair-obscur pour explorer l\u2019amour, le deuil et l\u2019impermanence. Chaque toile est un monde intime \u2014 ombre, lumi\u00E8re et silence.',
+      discoverCta: 'D\u00E9couvrir son univers',
+      scroll: 'D\u00E9filer',
+    },
+    about: {
+      title: ['\u00C0 propos de', 'l\u2019artiste'] as [string, string],
+      intro:
+        'Manon Godek (aka Panon) est une peintre n\u00E9e en 2003 et bas\u00E9e \u00E0 Toulouse, en France.',
+      p1: 'Dessinant depuis l\u2019enfance, elle m\u00E9lange les techniques traditionnelles et num\u00E9riques pour imaginer des sc\u00E8nes et exprimer ses id\u00E9es sur toile.',
+      p2: 'Anim\u00E9e par le d\u00E9sir d\u2019\u00E9voquer des \u00E9motions sinc\u00E8res, son travail explore l\u2019omnipr\u00E9sence de l\u2019impermanence, dont elle capture \u00E0 la fois la beaut\u00E9 et le chagrin.',
+      p3before:
+        'Inspir\u00E9e par le clair-obscur et le mouvement baroque, Manon invite les spectateurs \u00E0 une exploration \u00E9motionnelle de ',
+      loveAndGrief: 'l\u2019amour et du deuil',
+      p3after: ', en particulier dans leurs formes les plus douloureuses et les plus poignantes.',
+      p4: '\u00C0 travers son art, elle souhaite cr\u00E9er un espace de r\u00E9flexion sur le deuil, un aspect in\u00E9vitable de la vie qui est encore trop rarement abord\u00E9.',
+      cta: 'Portfolio',
+      portrait: 'Portrait',
+    },
+    contact: {
+      title: 'Contactez-moi',
+      subtitle: 'Une demande\u00A0? Des questions\u00A0? Contactez-moi ici.',
+      firstName: 'Pr\u00E9nom',
+      firstNamePlaceholder: 'Manon',
+      lastName: 'Nom',
+      lastNamePlaceholder: 'Godek',
+      email: 'Email',
+      emailPlaceholder: 'vous@exemple.fr',
+      request: 'Votre demande',
+      requestPlaceholder: 'Parlez-moi de votre projet, commande ou question\u2026',
+      send: 'Envoyer',
+      sentTitle: 'Votre message a bien \u00E9t\u00E9 envoy\u00E9.',
+      sentSub: 'Je vous r\u00E9pondrai dans les meilleurs d\u00E9lais.',
+    },
+    shop: {
+      title: '\u0152uvres Originales',
+      subtitle:
+        'Chaque tableau est unique \u2014 huile sur toile ou panneau, sign\u00E9 et exp\u00E9di\u00E9 dans le monde entier.',
+      addToCart: 'Ajouter au panier',
+      added: 'Ajout\u00E9 \u2736',
+      soldOut: 'Vendu',
+      close: 'Fermer',
+      previous: 'Pr\u00E9c\u00E9dent',
+      next: 'Suivant',
+      addedToCart: 'ajout\u00E9 au panier',
+    },
+    portfolio: {
+      close: 'Fermer',
+      previous: 'Pr\u00E9c\u00E9dent',
+      next: 'Suivant',
+    },
+    cart: {
+      title: 'Panier',
+      open: 'Ouvrir le panier',
+      close: 'Fermer le panier',
+      remove: 'Retirer',
+      total: 'Total',
+    },
+    notFound: {
+      title: 'Page introuvable',
+      subtitle: 'La page que vous recherchez n\u2019existe pas.',
+      back: 'Retour à l\u2019accueil',
+    },
+    footer: {
+      navigateLabel: 'Navigation',
+      links: [
+        { label: '\u00C0 propos', to: '/about' },
+        { label: 'Boutique', to: '/shop' },
+        { label: 'Formulaire de commission', to: '/contact' },
+        { label: 'FAQ', to: '/faq' },
+      ],
+      contactLabel: 'Contact',
+      copyright: '\u00A9 2025 Manon Godek Art \u2014 Tous droits r\u00E9serv\u00E9s',
+    },
+  },
+};
+
+export default translations;
