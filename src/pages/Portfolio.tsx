@@ -3,11 +3,19 @@ import allPaintings, { type Painting } from '../data/paintings';
 import { useLanguage } from '../context/LanguageContext';
 import translations from '../translations';
 
-const paintings = allPaintings.filter((p) => p.category === 'portfolio' || p.category === 'both');
+const paintings = allPaintings.filter(p => p.category === 'portfolio' || p.category === 'both');
 
-const MARQUEE_ITEMS = 8; // items per strip — two strips scroll as one seamless loop
-
-function Lightbox({ paintings, index, onNavigate, onClose }: { paintings: Painting[]; index: number; onNavigate: (i: number) => void; onClose: () => void }) {
+function Lightbox({
+  paintings,
+  index,
+  onNavigate,
+  onClose,
+}: {
+  paintings: Painting[];
+  index: number;
+  onNavigate: (i: number) => void;
+  onClose: () => void;
+}) {
   const { lang } = useLanguage();
   const tPortfolio = translations[lang].portfolio;
   const painting = paintings[index];
@@ -19,8 +27,16 @@ function Lightbox({ paintings, index, onNavigate, onClose }: { paintings: Painti
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
-      if (e.key === 'ArrowLeft') { setScale(1); setPos({ x: 0, y: 0 }); onNavigate((index - 1 + paintings.length) % paintings.length); }
-      if (e.key === 'ArrowRight') { setScale(1); setPos({ x: 0, y: 0 }); onNavigate((index + 1) % paintings.length); }
+      if (e.key === 'ArrowLeft') {
+        setScale(1);
+        setPos({ x: 0, y: 0 });
+        onNavigate((index - 1 + paintings.length) % paintings.length);
+      }
+      if (e.key === 'ArrowRight') {
+        setScale(1);
+        setPos({ x: 0, y: 0 });
+        onNavigate((index + 1) % paintings.length);
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -28,7 +44,9 @@ function Lightbox({ paintings, index, onNavigate, onClose }: { paintings: Painti
 
   useEffect(() => {
     document.body.style.overflow = 'hidden';
-    return () => { document.body.style.overflow = ''; };
+    return () => {
+      document.body.style.overflow = '';
+    };
   }, []);
 
   // Non-passive wheel listener so preventDefault works
@@ -39,7 +57,10 @@ function Lightbox({ paintings, index, onNavigate, onClose }: { paintings: Painti
       e.preventDefault();
       setScale(prev => {
         const next = Math.min(4, Math.max(1, prev - e.deltaY * 0.003));
-        if (next <= 1) { setPos({ x: 0, y: 0 }); return 1; }
+        if (next <= 1) {
+          setPos({ x: 0, y: 0 });
+          return 1;
+        }
         return next;
       });
     };
@@ -70,25 +91,50 @@ function Lightbox({ paintings, index, onNavigate, onClose }: { paintings: Painti
       <button
         onClick={onClose}
         aria-label={tPortfolio.close}
-        style={{ fontFamily: "'Pirata One', cursive", background: 'none', border: 'none', cursor: 'pointer' }}
+        style={{
+          fontFamily: "'Pirata One', cursive",
+          background: 'none',
+          border: 'none',
+          cursor: 'pointer',
+        }}
         className="absolute top-4 right-6 text-6xl leading-none select-none text-[#F2EBD9] opacity-60 hover:opacity-100 transition-opacity duration-200"
       >
         ×
       </button>
       {/* Prev arrow */}
       <button
-        onClick={(e) => { e.stopPropagation(); setScale(1); setPos({ x: 0, y: 0 }); onNavigate((index - 1 + paintings.length) % paintings.length); }}
+        onClick={e => {
+          e.stopPropagation();
+          setScale(1);
+          setPos({ x: 0, y: 0 });
+          onNavigate((index - 1 + paintings.length) % paintings.length);
+        }}
         aria-label={tPortfolio.previous}
-        style={{ fontFamily: "'Pirata One', cursive", background: 'none', border: 'none', cursor: 'pointer' }}
+        style={{
+          fontFamily: "'Pirata One', cursive",
+          background: 'none',
+          border: 'none',
+          cursor: 'pointer',
+        }}
         className="absolute left-6 top-1/2 -translate-y-1/2 text-6xl text-[#F2EBD9]/60 hover:text-[#F2EBD9] hover:scale-110 transition-all duration-200 select-none"
       >
         {'<'}
       </button>
       {/* Next arrow */}
       <button
-        onClick={(e) => { e.stopPropagation(); setScale(1); setPos({ x: 0, y: 0 }); onNavigate((index + 1) % paintings.length); }}
+        onClick={e => {
+          e.stopPropagation();
+          setScale(1);
+          setPos({ x: 0, y: 0 });
+          onNavigate((index + 1) % paintings.length);
+        }}
         aria-label={tPortfolio.next}
-        style={{ fontFamily: "'Pirata One', cursive", background: 'none', border: 'none', cursor: 'pointer' }}
+        style={{
+          fontFamily: "'Pirata One', cursive",
+          background: 'none',
+          border: 'none',
+          cursor: 'pointer',
+        }}
         className="absolute right-6 top-1/2 -translate-y-1/2 text-6xl text-[#F2EBD9]/60 hover:text-[#F2EBD9] hover:scale-110 transition-all duration-200 select-none"
       >
         {'>'}
@@ -98,7 +144,7 @@ function Lightbox({ paintings, index, onNavigate, onClose }: { paintings: Painti
       <div
         ref={containerRef}
         className="flex flex-col items-center gap-5 max-w-3xl w-full"
-        onClick={(e) => e.stopPropagation()}
+        onClick={e => e.stopPropagation()}
         style={{ touchAction: 'none', overflow: 'hidden' }}
       >
         <img
@@ -120,7 +166,10 @@ function Lightbox({ paintings, index, onNavigate, onClose }: { paintings: Painti
             userSelect: 'none',
           }}
         />
-        <div className="text-center" style={{ opacity: scale > 1 ? 0 : 1, transition: 'opacity 0.2s' }}>
+        <div
+          className="text-center"
+          style={{ opacity: scale > 1 ? 0 : 1, transition: 'opacity 0.2s' }}
+        >
           <h2 className="font-['Pirata_One'] text-[#F2EBD9] text-2xl sm:text-3xl">
             {painting.title}
           </h2>
@@ -139,33 +188,22 @@ export default function Portfolio() {
 
   return (
     <main className="bg-[#0b0914] text-[#F2EBD9] min-h-screen">
-
-      {/* Hero title — large S-curve SVG textPath */}
-      <div className="w-full border-b border-[#F2EBD9]/10 py-12 select-none" style={{ overflow: 'visible' }}>
-        <svg
-          viewBox="0 0 1400 260"
-          width="100%"
-          aria-label="Portfolio"
-          style={{ display: 'block', overflow: 'visible' }}
+      {/* Hero title */}
+      <div
+        className="flex justify-center items-center pt-16 pb-10 select-none"
+        style={{ animation: 'heroFadeIn 1.2s ease-in both' }}
+      >
+        <style>{`@keyframes heroFadeIn { from { opacity: 0; } to { opacity: 1; } }`}</style>
+        <h1
+          style={{
+            fontFamily: "'Pirata One', cursive",
+            fontSize: 'clamp(10px, 15vw, 80px)',
+            color: '#F2EBD9',
+            lineHeight: 1,
+          }}
         >
-          <defs>
-            {/* Gentle S-curve: dips down in first half, arcs up in second half */}
-            <path
-              id="portfolio-s-curve"
-              d="M 20,200 C 300,310 540,70 700,170 S 1100,290 1380,140"
-            />
-          </defs>
-          <text
-            fontFamily="'Pirata One', cursive"
-            fill="#F2EBD9"
-            fontSize="150"
-            letterSpacing="6"
-          >
-            <textPath href="#portfolio-s-curve" startOffset="50%" textAnchor="middle">
-              Portfolio
-            </textPath>
-          </text>
-        </svg>
+          Portfolio
+        </h1>
       </div>
 
       {/* Grid */}
@@ -206,8 +244,14 @@ export default function Portfolio() {
       </section>
 
       {/* Lightbox */}
-      {selectedIndex !== null && <Lightbox paintings={paintings} index={selectedIndex} onNavigate={setSelectedIndex} onClose={close} />}
-
+      {selectedIndex !== null && (
+        <Lightbox
+          paintings={paintings}
+          index={selectedIndex}
+          onNavigate={setSelectedIndex}
+          onClose={close}
+        />
+      )}
     </main>
   );
 }

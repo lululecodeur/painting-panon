@@ -1,0 +1,7 @@
+@keyframes marquee {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0%); }
+}
+.portfolio-marquee {
+  animation: marquee 20s linear infinite;
+}
