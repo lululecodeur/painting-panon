@@ -211,7 +211,7 @@ export default function Portfolio() {
                 Portfolio
               </span>
               <span className="flex flex-1 justify-center items-center">
-                <img src="/EyeHighlight2.png" alt="" className="h-72 w-auto object-contain opacity-80" />
+                <img src="/EyeHighlight2-removebg-preview.png" alt="" className="h-72 w-auto object-contain opacity-80" />
               </span>
             </span>
           ))}

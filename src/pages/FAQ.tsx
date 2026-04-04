@@ -5,27 +5,27 @@ const faqs = [
   {
     q: 'What medium do you use?',
     a: "I work with Winsor&Newton Artist oil paint/linseed oil and Gamblin gel solvant. I often use a base of oil paint or acrylics right on my dry gesso layers.",
-    image: '/SunHighlight2.png',
+    image: '/SunHighlight2-removebg-preview.png',
   },
   {
     q: 'What support are you using?',
     a: "I almost always work on basic white linen canvas.\n\nEach piece is carefully prepped with several layers of gesso.\n\nFor smaller/occasional pieces such as cards, tiny posters, I may use canvas pad (300g, A4).",
-    image: '/RavenHighlight.png',
+    image: '/RavenHighlight-removebg-preview.png',
   },
   {
     q: 'Are your commissions open?',
     a: "My commissions are open. If you have any question, you can directly send me a message or go through the commission form. I'll always try to answer you as quickly as possible, or to update it on my socials.",
-    image: '/EyeHighlight2.png',
+    image: '/EyeHighlight2-removebg-preview.png',
   },
   {
     q: 'How long does it take to make my commission?',
     a: "Commissions usually take from a week to a few months to complete, depending on both size and complexity, + 3-4 weeks for the drying process.\n\nIf you're willing to know how much time your artwork will take, please submit your idea here and I'll answer you as fast as possible.",
-    image: '/SparkHighlight.png',
+    image: '/SparkHighlight-removebg-preview.png',
   },
   {
     q: 'What are your prices?',
     a: "Price depends on size and complexity of the artwork you're commissioning.",
-    image: '/WingHighlights.png',
+    image: '/WingHighlights-removebg-preview.png',
   },
   {
     q: 'May I repost your work?',
@@ -61,7 +61,7 @@ export default function FAQ() {
                 {t.nav.faq}
               </span>
               <span className="flex flex-1 justify-center items-center">
-                <img src="/EyeHighlight2.png" alt="" className="h-56 w-auto object-contain opacity-80" />
+                <img src="/EyeHighlight2-removebg-preview.png" alt="" className="h-56 w-auto object-contain opacity-80" />
               </span>
             </span>
           ))}

@@ -85,7 +85,10 @@ export default function Navbar() {
             className="flex items-center gap-2 shrink-0 opacity-70 hover:opacity-100 transition-opacity duration-200"
           >
             {/* Drop your logo file at public/logo.jpg to display it here */}
-            <img src="/RavenHighlightSquare.png" className="h-20 w-auto object-contain" />
+            <img
+              src="/RavenHighlightSquare-removebg-preview.png"
+              className="h-38 w-auto object-contain"
+            />
           </Link>
 
           {/* Desktop nav links — absolutely centered */}
