@@ -183,40 +183,42 @@ function Lightbox({
 }
 
 export default function Portfolio() {
+  const { lang } = useLanguage();
+  const tPortfolio = translations[lang].portfolio;
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const close = useCallback(() => setSelectedIndex(null), []);
 
   return (
     <main className="bg-[#0b0914] text-[#F2EBD9] min-h-screen">
-      {/* Hero title */}
-      <div
-        className="flex justify-center items-center gap-6 pt-16 pb-10 select-none"
-        style={{ animation: 'heroFadeIn 1.2s ease-in both' }}
-      >
-        <style>{`@keyframes heroFadeIn { from { opacity: 0; } to { opacity: 1; } }`}</style>
-        {/* Drop your portrait/banner at public/portfolio-banner.jpg */}
-        <img
-          src="/portfolio-banner.jpg"
-          alt=""
-          className="h-16 w-auto object-contain opacity-80 hidden sm:block"
-        />
-        <h1
-          style={{
-            fontFamily: "'Pirata One', cursive",
-            fontSize: 'clamp(10px, 15vw, 80px)',
-            color: '#F2EBD9',
-            lineHeight: 1,
-          }}
-        >
-          Portfolio
-        </h1>
-        {/* Drop your portrait/banner at public/portfolio-banner.jpg */}
-        <img
-          src="/portfolio-banner.jpg"
-          alt=""
-          className="h-16 w-auto object-contain opacity-80 hidden sm:block"
-          style={{ transform: 'scaleX(-1)' }}
-        />
+      {/* Hero title — marquee band */}
+      <div className="pt-16 pb-4 select-none overflow-hidden" style={{ animation: 'heroFadeIn 1.2s ease-in both' }}>
+        <style>{`
+          @keyframes heroFadeIn { from { opacity: 0; } to { opacity: 1; } }
+          @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        `}</style>
+        <div className="flex" style={{ animation: 'marquee 18s linear infinite', width: 'max-content' }}>
+          {[...Array(8)].map((_, i) => (
+            <span key={i} className="flex items-center" style={{ width: '50vw' }}>
+              <span
+                style={{
+                  fontFamily: "'Pirata One', cursive",
+                  fontSize: 'clamp(60px, 12vw, 160px)',
+                  color: '#F2EBD9',
+                  lineHeight: 1,
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                Portfolio
+              </span>
+              <span className="flex flex-1 justify-center items-center">
+                <img src="/EyeHighlight2.png" alt="" className="h-72 w-auto object-contain opacity-80" />
+              </span>
+            </span>
+          ))}
+        </div>
+        <p className="font-[Cinzel] text-[#F2EBD9]/60 text-sm tracking-wide mt-12 text-center">
+          {tPortfolio.subtitle}
+        </p>
       </div>
 
       {/* Grid */}

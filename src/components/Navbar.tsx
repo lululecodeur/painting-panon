@@ -78,14 +78,14 @@ export default function Navbar() {
   return (
     <>
       <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0b0914] border-b border-[#F2EBD9]/10">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between relative">
+        <div className="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between relative">
           {/* Logo */}
           <Link
             to="/"
             className="flex items-center gap-2 shrink-0 opacity-70 hover:opacity-100 transition-opacity duration-200"
           >
             {/* Drop your logo file at public/logo.jpg to display it here */}
-            <img src="/logo.jpg" className="h-10 w-auto object-contain" />
+            <img src="/RavenHighlightSquare.png" className="h-20 w-auto object-contain" />
           </Link>
 
           {/* Desktop nav links — absolutely centered */}
@@ -95,7 +95,7 @@ export default function Navbar() {
                 <Link
                   to={to}
                   className={[
-                    'relative font-[Cinzel] text-[#F2EBD9] text-base tracking-wider transition-opacity duration-200',
+                    'relative font-[Cinzel] text-[#F2EBD9] text-xl tracking-wider transition-opacity duration-200 whitespace-nowrap',
                     'after:absolute after:left-0 after:-bottom-0.5 after:h-px after:bg-[#F2EBD9]',
                     'after:transition-all after:duration-300',
                     isActive(to)
@@ -144,7 +144,7 @@ export default function Navbar() {
             <div className="relative">
               <button
                 onClick={() => setLangOpen(o => !o)}
-                className="flex items-center gap-1 font-[Cinzel] text-[#F2EBD9] text-sm opacity-70 hover:opacity-100 transition-opacity"
+                className="flex items-center gap-1 font-[Cinzel] text-[#F2EBD9] text-base opacity-70 hover:opacity-100 transition-opacity"
                 aria-expanded={langOpen}
                 aria-haspopup="listbox"
               >

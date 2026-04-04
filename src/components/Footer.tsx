@@ -31,7 +31,7 @@ export default function Footer() {
           {/* Center — logo (order-1 on mobile, order-2 on desktop) */}
           {/* Drop your logo file at public/logo.jpg to display it here */}
           <div className="flex flex-col items-center gap-4 order-1 md:order-2">
-            <img src="/logo.jpg" className="h-14 w-auto object-contain opacity-70" />
+            <img src="/RavenHighlightSquare.png" className="h-44 w-auto object-contain opacity-70" />
           </div>
 
           {/* Right — contact (order-3 on both) */}
@@ -41,6 +41,9 @@ export default function Footer() {
             </span>
             <a href="mailto:contact@manongodekart.com" className={linkClass}>
               contact@manongodekart.com
+            </a>
+            <a href="https://ko-fi.com/manongodek" target="_blank" rel="noopener noreferrer" className={linkClass}>
+              Support me here !
             </a>
           </div>
         </div>

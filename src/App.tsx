@@ -11,6 +11,7 @@ import About from './pages/About';
 import Portfolio from './pages/Portfolio';
 import Contact from './pages/Contact';
 import Shop from './pages/Shop';
+import FAQ from './pages/FAQ';
 import NotFound from './pages/NotFound';
 
 const pageVariants = {
@@ -37,6 +38,7 @@ function FadeRoutes() {
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/shop" element={<Shop />} />
+          <Route path="/faq" element={<FAQ />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         <Footer />

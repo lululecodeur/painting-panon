@@ -8,6 +8,7 @@ const translations = {
       portfolio: 'Portfolio',
       contact: 'Contact',
       shop: 'Shop Originals',
+      faq: 'Frequently Asked Questions',
       switchLanguage: 'Switch language',
       closeMenu: 'Close menu',
       openMenu: 'Open menu',
@@ -20,7 +21,7 @@ const translations = {
       viewPortfolio: 'View Portfolio',
       discoverTitle: 'The Artist',
       discoverText:
-        'Manon Godek paints in oils, drawing from the Baroque tradition of chiaroscuro to explore love, grief, and impermanence. Each canvas is an intimate world — shadow, light, and silence.',
+        'Manon Godek paints in oils, drawing from the Baroque tradition of chiaroscuro to explore love, grief, and impermanence.',
       discoverCta: 'Discover her world',
       scroll: 'Scroll',
     },
@@ -55,8 +56,7 @@ const translations = {
     },
     shop: {
       title: 'Shop Originals',
-      subtitle:
-        'Each painting is unique \u2014 oil on canvas or panel, signed and shipped worldwide.',
+      subtitle: 'Some of my products',
       addToCart: 'Add to Cart',
       added: 'Added \u2736',
       soldOut: 'Sold Out',
@@ -66,6 +66,7 @@ const translations = {
       addedToCart: 'added to cart',
     },
     portfolio: {
+      subtitle: "Here's a selection of my work",
       close: 'Close',
       previous: 'Previous',
       next: 'Next',
@@ -81,6 +82,9 @@ const translations = {
       title: 'Page not found',
       subtitle: 'The page you are looking for does not exist.',
       back: 'Back to Home',
+    },
+    faq: {
+      subtitle: 'Everything you need to know',
     },
     footer: {
       navigateLabel: 'Navigate',
@@ -102,6 +106,7 @@ const translations = {
       portfolio: 'Portfolio',
       contact: 'Contact',
       shop: 'Boutique',
+      faq: 'Questions fréquentes',
       switchLanguage: 'Changer de langue',
       closeMenu: 'Fermer le menu',
       openMenu: 'Ouvrir le menu',
@@ -160,6 +165,7 @@ const translations = {
       addedToCart: 'ajout\u00E9 au panier',
     },
     portfolio: {
+      subtitle: 'Voici une sélection de mes œuvres',
       close: 'Fermer',
       previous: 'Pr\u00E9c\u00E9dent',
       next: 'Suivant',
@@ -175,6 +181,9 @@ const translations = {
       title: 'Page introuvable',
       subtitle: 'La page que vous recherchez n\u2019existe pas.',
       back: 'Retour à l\u2019accueil',
+    },
+    faq: {
+      subtitle: 'Tout ce que vous devez savoir',
     },
     footer: {
       navigateLabel: 'Navigation',
