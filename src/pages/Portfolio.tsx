@@ -190,10 +190,16 @@ export default function Portfolio() {
     <main className="bg-[#0b0914] text-[#F2EBD9] min-h-screen">
       {/* Hero title */}
       <div
-        className="flex justify-center items-center pt-16 pb-10 select-none"
+        className="flex justify-center items-center gap-6 pt-16 pb-10 select-none"
         style={{ animation: 'heroFadeIn 1.2s ease-in both' }}
       >
         <style>{`@keyframes heroFadeIn { from { opacity: 0; } to { opacity: 1; } }`}</style>
+        {/* Drop your portrait/banner at public/portfolio-banner.jpg */}
+        <img
+          src="/portfolio-banner.jpg"
+          alt=""
+          className="h-16 w-auto object-contain opacity-80 hidden sm:block"
+        />
         <h1
           style={{
             fontFamily: "'Pirata One', cursive",
@@ -204,6 +210,13 @@ export default function Portfolio() {
         >
           Portfolio
         </h1>
+        {/* Drop your portrait/banner at public/portfolio-banner.jpg */}
+        <img
+          src="/portfolio-banner.jpg"
+          alt=""
+          className="h-16 w-auto object-contain opacity-80 hidden sm:block"
+          style={{ transform: 'scaleX(-1)' }}
+        />
       </div>
 
       {/* Grid */}

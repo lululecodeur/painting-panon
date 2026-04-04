@@ -3,28 +3,6 @@ import { Link, useLocation } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import translations from '../translations';
 
-function RavenIcon() {
-  return (
-    <svg
-      width="36"
-      height="36"
-      viewBox="0 0 36 36"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-label="Raven logo"
-    >
-      <ellipse cx="18" cy="22" rx="8" ry="7" fill="#F2EBD9" />
-      <circle cx="24" cy="13" r="5" fill="#F2EBD9" />
-      <polygon points="29,12 33,14 29,15" fill="#F2EBD9" />
-      <circle cx="26" cy="12" r="1" fill="#0b0914" />
-      <path d="M10 20 Q4 14 8 10 Q14 18 18 22 Z" fill="#F2EBD9" />
-      <path d="M14 28 Q12 34 10 36 Q15 30 18 29 Q21 30 26 36 Q24 34 22 28 Z" fill="#F2EBD9" />
-      <line x1="16" y1="29" x2="14" y2="34" stroke="#F2EBD9" strokeWidth="1.2" />
-      <line x1="20" y1="29" x2="22" y2="34" stroke="#F2EBD9" strokeWidth="1.2" />
-    </svg>
-  );
-}
-
 function InstagramIcon() {
   return (
     <svg
@@ -100,20 +78,18 @@ export default function Navbar() {
   return (
     <>
       <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0b0914] border-b border-[#F2EBD9]/10">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between relative">
           {/* Logo */}
           <Link
             to="/"
             className="flex items-center gap-2 shrink-0 opacity-70 hover:opacity-100 transition-opacity duration-200"
           >
-            <RavenIcon />
-            <span className="font-[Cinzel] text-[#F2EBD9] text-lg leading-none tracking-wide hidden sm:block">
-              Manon Godek
-            </span>
+            {/* Drop your logo file at public/logo.jpg to display it here */}
+            <img src="/logo.jpg" className="h-10 w-auto object-contain" />
           </Link>
 
-          {/* Desktop nav links */}
-          <ul className="hidden md:flex items-center gap-7">
+          {/* Desktop nav links — absolutely centered */}
+          <ul className="hidden md:flex items-center gap-7 absolute left-1/2 -translate-x-1/2">
             {navLinks.map(({ label, to }) => (
               <li key={to}>
                 <Link
